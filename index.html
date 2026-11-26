@@ -764,4 +764,19 @@ window.addEventListener('popstate',()=>navigate(readRoute(),null,true));window.a
 </script>
 <script>(()=>{if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const seen=new WeakSet();const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(!entry.isIntersecting||seen.has(entry.target))continue;seen.add(entry.target);entry.target.classList.add('raze-arrived');observer.unobserve(entry.target)}},{threshold:.35});document.querySelectorAll('.master-portfolio .master-section-heading h2,.brand-signoff p,.studio-description h2,.footer-invitation h2').forEach(el=>observer.observe(el));})();</script><script>(()=>{const stage=document.querySelector('.film-stage');if(!stage)return;const video=stage.querySelector('video'),slate=stage.querySelector('.film-slate'),src=stage.dataset.videoSrc?.trim();if(!src)return;const captions=stage.dataset.captionsSrc?.trim();if(captions){const track=document.createElement('track');track.kind='captions';track.label='English';track.srclang='en';track.src=captions;video.append(track)}video.addEventListener('loadedmetadata',()=>{video.hidden=false;slate.hidden=true},{once:true});video.addEventListener('error',()=>{video.hidden=true;slate.hidden=false});video.src=src;document.addEventListener('click',e=>{const route=e.target.closest('[data-route]')?.dataset.route;if(route&&route!=='home')video.pause()});window.addEventListener('hashchange',()=>{if(location.hash&&location.hash!=='#/home')video.pause()});})();</script><script>
 </script></body>
+<script>
+(()=>{
+  const addIsaacToLeadership=()=>{
+    const group=document.querySelector('[data-view="team"] .roster-group[aria-label="Leadership"] .roster-members');
+    if(!group || group.querySelector('[data-member="isaac-dajay"]')) return;
+    const member=document.createElement('article');
+    member.className='roster-member';
+    member.dataset.member='isaac-dajay';
+    member.innerHTML='<h3>Isaac Jacob Dajay</h3><p>Business Development Lead</p>';
+    group.insertBefore(member, group.children[1] || null);
+  };
+  addIsaacToLeadership();
+  window.addEventListener('hashchange', addIsaacToLeadership);
+})();
+</script>
 </html>
